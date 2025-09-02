@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+    <html lang="en">
+    
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Metro Route Finder</title>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+        <style>
+            body {
+                font-family: 'Poppins', sans-serif;
+                margin: 0;
+                padding: 0;
+                height: 100vh;
+                background: url("{{ url_for('static', filename='metro.jpg') }}") no-repeat center center fixed;
+                background-size: cover;
+                display: flex;
+                justify-content: center;
+                /* centers horizontally */
+                align-items: center;
+                /* centers vertically */
+            }
+    
+            .form-container {
+                background: rgba(255, 255, 255, 0.9);
+                /* semi-transparent white box */
+                padding: 30px 40px;
+                border-radius: 15px;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+                text-align: center;
+                max-width: 400px;
+                width: 100%;
+            }
+    
+            h1 {
+                margin-bottom: 20px;
+                color: #2c3e50;
+                font-size: 26px;
+            }
+    
+            label {
+                font-size: 16px;
+                font-weight: bold;
+                display: block;
+                margin: 15px 0 5px;
+            }
+    
+            select,
+            button {
+                width: 100%;
+                padding: 12px;
+                margin: 8px 0;
+                border-radius: 8px;
+                border: 1px solid #ccc;
+                font-size: 16px;
+            }
+    
+            button {
+                margin-top: 20px;   
+                width: 100%;
+                padding: 12px;
+                font-size: 18px;
+                background-color: #007bff;
+                color: white;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+
+    
+            button:hover {
+                background-color: #0056b3;
+            }
+        </style> 
+        
+    </head>
+    
+    <body>
+        <div class="form-container">
+            <h1>Hyderabad Metro Tracker</h1>
+            {% if error %}
+            <div style="background-color: #f8d7da; color: #721c24; 
+                          padding: 10px; border-radius: 5px; margin-bottom: 15px; 
+                          border: 1px solid #f5c6cb; font-size: 16px; text-align: center;">
+                {{ error }}
+            </div>
+            {% endif %}
+            <form action="/result" method="post">
+                <label for="start">Starting Station:</label>
+                <select name="start" id="start" required>
+                    <option value="" disabled selected>Select your Source</option>
+                    {% for station in stations %}
+                    <option value="{{ station }}">{{ station }}</option>
+                    {% endfor %}
+                </select>
+    
+                <label for="end">Destination Station:</label>
+                <select name="end" id="end" required>
+                    <option value="" disabled selected>Select your Destination</option>
+                    {% for station in stations %}
+                    <option value="{{ station }}">{{ station }}</option>
+                    {% endfor %}
+                </select>
+    
+                <button type="submit">Find Route</button>
+            </form>
+        </div>
+    </body>
+    
+    </html>
